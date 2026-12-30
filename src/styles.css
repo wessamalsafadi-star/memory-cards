@@ -80,6 +80,11 @@ button { font-family: inherit; }
 .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: -14px; font-size: 11px; text-align: center; color: rgba(255, 255, 255, .85); }
 .months .peak { color: var(--sand); font-weight: 600; }
 
+.values { display: flex; gap: 12px; }
+.value { flex: 1; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .1); display: flex; flex-direction: column; gap: 2px; }
+.value b { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; white-space: nowrap; }
+.value span { font-size: 12px; color: rgba(255, 255, 255, .85); }
+
 /* Keepsake */
 .keep-head { font-size: 36px; margin: 18px 0; }
 .keepsake { flex-grow: 1; padding: 24px; border-radius: 32px; background: var(--slate); color: #fff; display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
