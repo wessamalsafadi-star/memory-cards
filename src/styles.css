@@ -80,10 +80,10 @@ button { font-family: inherit; }
 .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: -14px; font-size: 11px; text-align: center; color: rgba(255, 255, 255, .85); }
 .months .peak { color: var(--sand); font-weight: 600; }
 
-.values { display: flex; gap: 12px; }
-.value { flex: 1; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .1); display: flex; flex-direction: column; gap: 2px; }
-.value b { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; white-space: nowrap; }
-.value span { font-size: 12px; color: rgba(255, 255, 255, .85); }
+.values { display: flex; flex-direction: column; gap: 10px; }
+.value { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, .1); display: flex; flex-direction: column; gap: 2px; }
+.value b { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--sand); }
+.value span { font-size: 13px; color: rgba(255, 255, 255, .85); }
 
 /* Keepsake */
 .keep-head { font-size: 36px; margin: 18px 0; }
@@ -146,4 +146,12 @@ button { font-family: inherit; }
 .fillx { transform-origin: left; animation: growX .8s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   .rise, .fillx, .bar, .card { animation: none; }
+}
+
+/* Short phones: tighten the large figures so every card fits. */
+@media (max-height: 700px) {
+  .big { font-size: 100px; }
+  .value { padding: 10px 16px; }
+  .value b { font-size: 30px; }
+  .mid { gap: 16px; }
 }
