@@ -2,6 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toPng } from 'html-to-image';
 
 const fmt = (n) => Number(n || 0).toLocaleString('en-GB');
+// 2894500 -> "2.9M", 185000 -> "185K"
+const money = (n) => {
+  const v = Number(n || 0);
+  if (v >= 1e9) return `${(v / 1e9).toFixed(1).replace(/\.0$/, '')}B`;
+  if (v >= 1e6) return `${(v / 1e6).toFixed(1).replace(/\.0$/, '')}M`;
+  if (v >= 1e3) return `${Math.round(v / 1e3)}K`;
+  return fmt(v);
+};
 const plural = (n, one, many) => (Number(n) === 1 ? one : many);
 const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -172,7 +180,7 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
           <h2 className="head rise">You made it happen.</h2>
           <div className="stat rise" style={{ animationDelay: '.3s' }}>
             <span className="big sand-text"><Count to={deals.total} /></span>
-            <span className="lede">{plural(deals.total, 'deal', 'deals')} agreed</span>
+            <span className="lede">{plural(deals.total, 'deal', 'deals')}</span>
           </div>
           <div className="split">
             <div className="splitbar fillx" role="img" aria-label={`${deals.sales} sales and ${deals.lettings} lettings`} style={{ animationDelay: '1.3s' }}>
@@ -184,7 +192,23 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
               <span><i style={{ background: 'var(--powder)' }} />{fmt(deals.lettings)} {plural(deals.lettings, 'letting', 'lettings')}</span>
             </div>
           </div>
-          <p {...rise(2)} className="body soft rise">
+          {(deals.sale_value > 0 || deals.rent_value > 0) && (
+            <div className="values">
+              {deals.sale_value > 0 && (
+                <div className="value rise" style={{ animationDelay: '1.9s' }}>
+                  <b>{deals.currency || 'AED'} {money(deals.sale_value)}</b>
+                  <span>in homes sold</span>
+                </div>
+              )}
+              {deals.rent_value > 0 && (
+                <div className="value rise" style={{ animationDelay: '2.05s' }}>
+                  <b>{deals.currency || 'AED'} {money(deals.rent_value)}</b>
+                  <span>in annual rent</span>
+                </div>
+              )}
+            </div>
+          )}
+          <p {...rise(2.3)} className="body soft rise">
             {fmt(deals.total)} {plural(deals.total, 'set', 'sets')} of keys. Take a moment, that's worth celebrating.
           </p>
         </div>
@@ -202,7 +226,7 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
       eyebrow: 'Your patch of the year',
       body: (
         <div className="mid">
-          <p className="body rise">The community where you agreed the most deals.</p>
+          <p className="body rise">The community where you did the most deals.</p>
           <h2 className="display rise" style={{ animationDelay: '.5s', animationDuration: '1s' }}>
             {words.length > 1 ? <>{words.slice(0, half).join(' ')}<br />{words.slice(half).join(' ')}.</> : `${top.name}.`}
           </h2>
@@ -237,9 +261,9 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
         <div className="mid wide">
           <h2 className="display small-display rise">{standout.name} was your month.</h2>
           <span {...rise(0.4)} className="lede rise">
-            {fmt(standout.deals)} {plural(standout.deals, 'deal', 'deals')} agreed, your highest monthly total.
+            {fmt(standout.deals)} {plural(standout.deals, 'deal', 'deals')}, your highest monthly total.
           </span>
-          <div className="bars" role="img" aria-label={`Deals agreed per month, peaking at ${standout.deals} in ${standout.name}`}>
+          <div className="bars" role="img" aria-label={`Deals per month, peaking at ${standout.deals} in ${standout.name}`}>
             {months.map((n, i) => (
               <div
                 key={i}
@@ -261,11 +285,29 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
     });
   }
 
+  // New joiners: no deal this year and no earlier deal with betterhomes.
+  if (!(deals.total > 0) && !(firstDeal && firstDeal.date)) {
+    cards.push({
+      key: 'newcomer',
+      tone: 'sand',
+      eyebrow: 'Just getting started',
+      body: (
+        <div className="mid">
+          <h2 className="display small-display rise">Your story with betterhomes is just beginning.</h2>
+          <div className="rule fillx" style={{ animationDelay: '.7s' }} />
+          <p {...rise(0.9)} className="body rise">
+            Every conversation and every viewing this year is the groundwork. We can't wait to hand over your first set of keys together.
+          </p>
+        </div>
+      ),
+    });
+  }
+
   const keepStats = [
     enquiries.total > 0 && { value: enquiries.total, label: 'enquiries looked after' },
     viewings.total > 0 && { value: viewings.total, label: 'viewings arranged' },
     listings.total > 0 && { value: listings.total, label: 'listings went live' },
-    deals.total > 0 && { value: deals.total, label: 'deals agreed' },
+    deals.total > 0 && { value: deals.total, label: 'deals' },
   ].filter(Boolean);
   const keepFacts = [
     communities[0] && ['Top community', communities[0].name],
@@ -323,7 +365,7 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
     },
     next.reserved_deals > 0 && {
       title: `Close out ${fmt(next.reserved_deals)} reserved ${plural(next.reserved_deals, 'deal', 'deals')}`,
-      note: 'Agreed, waiting to complete',
+      note: 'Reserved, waiting to complete',
     },
   ].filter(Boolean);
 
