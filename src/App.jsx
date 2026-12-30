@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { supabase, requestCode, verifyCode, loadRecap, YEAR } from './supabase.js';
 import Recap from './Recap.jsx';
-import { sampleRecap } from './sample.js';
+import { sampleRecap, sampleNewcomer } from './sample.js';
 
-const isDemo = new URLSearchParams(window.location.search).has('demo');
+const params = new URLSearchParams(window.location.search);
+const isDemo = params.has('demo');
+const demoRecap = params.get('demo') === 'new' ? sampleNewcomer : sampleRecap;
 
 export default function App() {
   const [stage, setStage] = useState(isDemo ? 'recap' : 'loading'); // loading | email | code | recap | empty
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [recap, setRecap] = useState(isDemo ? sampleRecap : null);
+  const [recap, setRecap] = useState(isDemo ? demoRecap : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
