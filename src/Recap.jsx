@@ -2,14 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toPng } from 'html-to-image';
 
 const fmt = (n) => Number(n || 0).toLocaleString('en-GB');
-// 2894500 -> "2.9M", 185000 -> "185K"
-const money = (n) => {
-  const v = Number(n || 0);
-  if (v >= 1e9) return `${(v / 1e9).toFixed(1).replace(/\.0$/, '')}B`;
-  if (v >= 1e6) return `${(v / 1e6).toFixed(1).replace(/\.0$/, '')}M`;
-  if (v >= 1e3) return `${Math.round(v / 1e3)}K`;
-  return fmt(v);
-};
 const plural = (n, one, many) => (Number(n) === 1 ? one : many);
 const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -196,13 +188,13 @@ function buildCards({ name, data, year, onNext, onRestart, onSave, keepsakeRef, 
             <div className="values">
               {deals.sale_value > 0 && (
                 <div className="value rise" style={{ animationDelay: '1.9s' }}>
-                  <b>{deals.currency || 'AED'} {money(deals.sale_value)}</b>
+                  <b>{deals.currency || 'AED'} {fmt(Math.round(deals.sale_value))}</b>
                   <span>in homes sold</span>
                 </div>
               )}
               {deals.rent_value > 0 && (
                 <div className="value rise" style={{ animationDelay: '2.05s' }}>
-                  <b>{deals.currency || 'AED'} {money(deals.rent_value)}</b>
+                  <b>{deals.currency || 'AED'} {fmt(Math.round(deals.rent_value))}</b>
                   <span>in annual rent</span>
                 </div>
               )}
