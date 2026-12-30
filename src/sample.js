@@ -6,7 +6,7 @@ export const sampleRecap = {
     enquiries: { total: 412, buyers: 168, tenants: 141, sellers: 61, landlords: 42 },
     viewings: { total: 148, busiest_day: 'Tuesday' },
     listings: { total: 37, sale: 14, rent: 23 },
-    deals: { total: 32, sales: 9, lettings: 23, sale_value: 21400000, rent_value: 3150000, currency: 'AED', months: [2, 3, 1, 2, 3, 4, 2, 3, 6, 2, 3, 1] },
+    deals: { total: 32, sales: 9, lettings: 23, sale_value: 21435000, rent_value: 3148500, currency: 'AED', months: [2, 3, 1, 2, 3, 4, 2, 3, 6, 2, 3, 1] },
     top_communities: [
       { name: 'Dubai Marina', deals: 11 },
       { name: 'Downtown Dubai', deals: 7 },
